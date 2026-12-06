@@ -356,6 +356,75 @@ body::before {
 }
 
 /* Tech notes and newsletter */
+.notes-letter {
+  max-width: 44rem;
+  margin: clamp(1.75rem, 5vw, 4rem) auto 1.5rem;
+  padding: clamp(1.3rem, 5vw, 3.25rem);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(to bottom, transparent calc(33.333% - 1px), rgb(34 25 17 / 8%) 33.333%, transparent calc(33.333% + 4px),
+      transparent calc(66.667% - 1px), rgb(34 25 17 / 8%) 66.667%, transparent calc(66.667% + 4px)),
+    #fffaf2;
+  box-shadow: 0 .7rem 1.8rem rgb(45 30 18 / 9%);
+}
+
+.notes-letter h1 {
+  margin: 0 0 1.5rem;
+  font: 800 clamp(1.85rem, 5vw, 3rem)/1.05 var(--font-display);
+  letter-spacing: -.045em;
+}
+
+.notes-letter p {
+  max-width: 56ch;
+  margin: 0 0 1rem;
+  font: clamp(1.0625rem, 2vw, 1.1875rem)/1.65 Georgia, serif;
+}
+
+.notes-letter .notes-letter-signature {
+  margin-bottom: 0;
+}
+
+.notes-letter-signature strong {
+  color: #8e341b;
+}
+
+.notes-disclosure {
+  padding-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+.notes-open {
+  display: table;
+  margin-inline: auto;
+  border: 1px solid var(--ink);
+  padding: .75rem 1.25rem;
+  background: var(--ink);
+  color: var(--canvas);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.notes-open::-webkit-details-marker { display: none; }
+.notes-open::marker { content: ""; }
+.notes-open:hover { background: #8e341b; color: white; }
+.notes-open:focus-visible { outline: 3px solid #8e341b; outline-offset: 4px; }
+.notes-close-label, .notes-disclosure[open] .notes-open-label { display: none; }
+.notes-disclosure[open] .notes-close-label { display: inline; }
+
+.notes-disclosure .notes-section {
+  padding-top: clamp(2rem, 6vw, 4rem);
+  padding-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notes-letter { animation: notes-unfold 620ms ease-out both; }
+
+  @keyframes notes-unfold {
+    from { opacity: .65; transform: perspective(950px) rotateX(-12deg) translateY(.5rem); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 .notes-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
@@ -365,7 +434,7 @@ body::before {
 
 .notes-intro .section-label { margin: 0 0 1.25rem; }
 
-.notes-intro h1 {
+.notes-intro h2 {
   max-width: 62rem;
   margin: 0;
   font-family: var(--font-display);
@@ -439,8 +508,8 @@ body::before {
 .note-footer,
 .newsletter-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .note-meta span:first-child { color: var(--accent-strong); }
-.note-body h2 { max-width: 38rem; margin: 1.55rem 0 0; font-family: var(--font-display); font-size: clamp(1.55rem, 2.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98; }
-.note-card-featured .note-body h2 { font-size: clamp(2rem, 3.4vw, 3.8rem); }
+.note-body h3 { max-width: 38rem; margin: 1.55rem 0 0; font-family: var(--font-display); font-size: clamp(1.55rem, 2.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98; }
+.note-card-featured .note-body h3 { font-size: clamp(2rem, 3.4vw, 3.8rem); }
 .note-body > p { max-width: 42rem; margin: 1rem 0 0; color: var(--ink-soft); line-height: 1.6; }
 .note-footer { margin-top: auto; padding-top: 2.2rem; }
 .note-mark { display: grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid var(--ink); border-radius: 50%; background: #d7e5d4; }
@@ -480,11 +549,11 @@ body::before {
 }
 
 @media (max-width: 560px) {
-  .notes-intro h1 { font-size: clamp(2.5rem, 12vw, 3.7rem); }
+  .notes-intro h2 { font-size: clamp(2.5rem, 12vw, 3.7rem); }
   .note-cover,
   .note-card-featured .note-cover { min-height: 16rem; }
-  .note-body h2,
-  .note-card-featured .note-body h2 { font-size: clamp(1.75rem, 8vw, 2.45rem); }
+  .note-body h3,
+  .note-card-featured .note-body h3 { font-size: clamp(1.75rem, 8vw, 2.45rem); }
   .newsletter-form > div { grid-template-columns: 1fr; }
   .newsletter-form input { border-right: 1px solid var(--on-dark); border-bottom: 0; }
   .newsletter-form button { width: 100%; }
