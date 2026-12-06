@@ -19,13 +19,15 @@ export default function TechNotesPage() {
       </header>
 
       <div id="notes-content" tabIndex={-1}>
-        <section className="notes-letter page-width" aria-labelledby="letter-title">
-          <h1 id="letter-title">A letter to the reader</h1>
-          <p>Dear reader,</p>
-          <p>Thank you for spending a little of your day here. I started these notes because the moments that teach me the most rarely make it into a finished project. They happen when I ask a better question, go back to an assumption, or finally understand why something broke.</p>
-          <p>I want to share what I learn along the way. Each week, I’ll write about building software, understanding how people work, or making sense of a stubborn problem. I hope something here helps you get unstuck or gives you a question worth asking on your next project.</p>
-          <p className="notes-letter-signature">Thanks for reading,<br /><strong>Bakang Radithobane</strong></p>
-        </section>
+        <div className="notes-letter-stage">
+          <section className="notes-letter page-width" aria-labelledby="letter-title">
+            <h1 id="letter-title">A letter to the reader</h1>
+            <p>Dear reader,</p>
+            <p>Thank you for spending a little of your day here. I started these notes because the moments that teach me the most rarely make it into a finished project. They happen when I ask a better question, go back to an assumption, or finally understand why something broke.</p>
+            <p>I want to share what I learn along the way. Each week, I’ll write about building software, understanding how people work, or making sense of a stubborn problem. I hope something here helps you get unstuck or gives you a question worth asking on your next project.</p>
+            <p className="notes-letter-signature">Thanks for reading,<br /><strong>Bakang Radithobane</strong></p>
+          </section>
+        </div>
         <details className="notes-disclosure">
           <summary className="notes-open">
             <span className="notes-open-label">Open Tech Notes</span>

@@ -416,12 +416,67 @@ body::before {
   padding-bottom: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .notes-letter { animation: notes-unfold 620ms ease-out both; }
+.notes-letter-stage {
+  display: flow-root;
+}
 
-  @keyframes notes-unfold {
-    from { opacity: .65; transform: perspective(950px) rotateX(-12deg) translateY(.5rem); }
-    to { opacity: 1; transform: none; }
+.notes-letter {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+    .notes-letter-stage {
+      view-timeline: --letter-stage block;
+    }
+
+    .notes-letter::before,
+    .notes-letter::after {
+      position: absolute;
+      inset-inline: 0;
+      block-size: calc(100% / 3);
+      border-top: 1px solid rgb(62 43 28 / 15%);
+      background: linear-gradient(to bottom, #ece1d1, #fff8ec 26%, #f7edde);
+      box-shadow: 0 .4rem .75rem rgb(62 43 28 / 12%);
+      content: "";
+      pointer-events: none;
+      transform-origin: top center;
+      backface-visibility: hidden;
+      animation: notes-paper-fold linear both;
+      animation-timeline: --letter-stage;
+    }
+
+    .notes-letter::before {
+      z-index: 2;
+      inset-block-start: calc(100% / 3);
+      animation-range: entry 15% entry 68%;
+    }
+
+    .notes-letter::after {
+      z-index: 1;
+      inset-block-start: calc(200% / 3);
+      animation-range: entry 52% entry 96%;
+    }
+
+    @media (min-width: 64rem) and (min-height: 48rem) {
+      .notes-letter-stage {
+        min-block-size: calc(100svh + 18rem);
+      }
+
+      .notes-letter {
+        position: sticky;
+        inset-block-start: clamp(1rem, 6vh, 3rem);
+      }
+
+      .notes-letter::before { animation-range: contain 0% contain 54%; }
+      .notes-letter::after { animation-range: contain 42% contain 100%; }
+    }
+
+    @keyframes notes-paper-fold {
+      0% { transform: perspective(48rem) rotateX(0deg); opacity: 1; }
+      65% { opacity: 1; }
+      100% { transform: perspective(48rem) rotateX(-104deg); opacity: 0; visibility: hidden; }
+    }
   }
 }
 
